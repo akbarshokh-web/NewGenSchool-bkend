@@ -7,6 +7,10 @@ const router = express.Router();
 const questionSchema = z.object({ question: z.string().trim().min(2).max(4000) });
 const quizSchema = z.object({ topic: z.string().trim().min(2).max(1200), count: z.number().int().min(1).max(10).default(5) });
 const editorSchema = z.object({ text: z.string().trim().min(1).max(8000) });
+const ttsSchema = z.object({
+  text: z.string().trim().min(1).max(2500),
+  voiceId: z.string().trim().regex(/^[a-zA-Z0-9_-]{8,64}$/).optional()
+});
 
 async function generate(systemInstruction, prompt, responseMimeType) {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -114,6 +118,58 @@ router.post('/quiz-generator', async (req, res, next) => {
       throw error;
     }
     return res.json({ topic: parsed.data.topic, questions: quiz.questions, provider: 'Gemini' });
+  } catch (error) { return next(error); }
+});
+
+router.post('/tts', async (req, res, next) => {
+  try {
+    const parsed = ttsSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ message: 'Ovozga o‘giriladigan matn bo‘sh yoki juda uzun.' });
+
+    const apiKey = process.env.ELEVENLABS_API_KEY;
+    if (!apiKey) {
+      const error = new Error('ElevenLabs API kaliti backend .env faylida sozlanmagan.');
+      error.status = 503;
+      throw error;
+    }
+
+    const voiceId = parsed.data.voiceId || process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL';
+    const modelId = process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2';
+    const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, {
+      method: 'POST',
+      headers: {
+        'xi-api-key': apiKey,
+        'Content-Type': 'application/json',
+        Accept: 'audio/mpeg'
+      },
+      body: JSON.stringify({
+        text: parsed.data.text,
+        model_id: modelId
+      }),
+      signal: AbortSignal.timeout(30000)
+    });
+
+    if (!response.ok) {
+      console.error(`ElevenLabs API xatoligi: HTTP ${response.status}`);
+      const error = new Error(response.status === 429
+        ? 'ElevenLabs so‘rov limiti tugadi. Birozdan so‘ng yana urinib ko‘ring.'
+        : response.status === 401 || response.status === 403
+        ? 'ElevenLabs API kaliti yaroqsiz yoki ruxsat etilmagan.'
+        : 'ElevenLabs ovoz yaratishda xatolik yuz berdi.');
+      error.status = response.status === 429 ? 429 : 502;
+      throw error;
+    }
+
+    const audioBuffer = Buffer.from(await response.arrayBuffer());
+    if (!audioBuffer.length) {
+      const error = new Error('ElevenLabs bo‘sh audio javob qaytardi.');
+      error.status = 502;
+      throw error;
+    }
+
+    res.set('Content-Type', response.headers.get('content-type') || 'audio/mpeg');
+    res.set('Cache-Control', 'no-store');
+    return res.send(audioBuffer);
   } catch (error) { return next(error); }
 });
 

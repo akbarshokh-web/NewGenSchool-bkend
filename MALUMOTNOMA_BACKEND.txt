@@ -194,4 +194,13 @@ tushirishning oР Р†Р вЂљР’Вzi frontend demosini avtomatik ravish
 - CORS sozlamasi (src/server.js va .env/.env.example): FRONTEND_URLS standart
   qiymatiga http://localhost:5173 va https://new-gen-school.vercel.app kiritilgan
   hamda oxiridagi "/" belgisi avtomatik tozalanadi.
+
+14. ELEVENLABS TTS INTEGRATSIYASI — 2026-12-17
+--------------------------------------------------------------------------------
+- POST /api/v1/ai/tts: JWT bilan tasdiqlangan foydalanuvchi uchun matnni ElevenLabs
+  API orqali audio/mpeg oqimiga o'giradi (src/routes/aiRoutes.js).
+- Maxfiy ELEVENLABS_API_KEY faqat backend .env (va server/Vercel env) da saqlanadi;
+  .env.example da esa faqat namunaviy qiymat ko'rsatiladi.
+- Ixtiyoriy muhit o'zgaruvchilari: ELEVENLABS_VOICE_ID (standart EXAVITQu4vr4xnSDxMaL)
+  va ELEVENLABS_MODEL_ID (standart eleven_multilingual_v2).
 ================================================================================
