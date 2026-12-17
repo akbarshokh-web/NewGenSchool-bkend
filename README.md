@@ -44,7 +44,7 @@ npm.cmd run dev
 
 Ishlab chiqarish serveri uchun `npm start`. Server ishga tushishi uchun MongoDB manzili va kamida 32 belgili JWT siri to‘ldirilishi kerak. Lokal `GET http://localhost:5000/api/v1/health` (yoki production `https://new-gen-school-bkend.vercel.app/api/v1/health`) MongoDB holatini ko‘rsatadi.
 
-- `POST /api/v1/ai/tts` — matnni ElevenLabs orqali `audio/mpeg` ovozga o‘giradi (`ELEVENLABS_API_KEY`, ixtiyoriy `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL_ID`; faqat JWT bilan).
+- `POST /api/v1/ai/tts` — matnni ElevenLabs orqali `audio/mpeg` ovozga o‘giradi (`ELEVENLABS_API_KEY`, standart erkak/yigit ovozi `ELEVENLABS_VOICE_ID=TX3LPaxmHKxFdv7VOQHJ`, model `ELEVENLABS_MODEL_ID=eleven_v3`; faqat JWT bilan).
 
 ## Production (Vercel) manzillari
 

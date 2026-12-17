@@ -133,8 +133,17 @@ router.post('/tts', async (req, res, next) => {
       throw error;
     }
 
-    const voiceId = parsed.data.voiceId || process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL';
-    const modelId = process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2';
+    const voiceId = parsed.data.voiceId || process.env.ELEVENLABS_VOICE_ID || 'TX3LPaxmHKxFdv7VOQHJ';
+    const modelId = process.env.ELEVENLABS_MODEL_ID || 'eleven_v3';
+    const speechText = parsed.data.text
+      .replace(/(\d+(?:[.,]\d+)?)\s*dB\b/gi, '$1 detsibel')
+      .replace(/CO₂|CO2/g, 'karbonat angidrid')
+      .replace(/(\d+(?:[.,]\d+)?)\s*°C/g, '$1 gradus Selsiy')
+      .replace(/(\d+(?:[.,]\d+)?)\s*%/g, '$1 foiz')
+      .replace(/([gGoO])[‘’ʻʼ\u02BB]/g, "$1'")
+      .replace(/[·—–]/g, ', ')
+      .replace(/\s+/g, ' ')
+      .trim();
     const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, {
       method: 'POST',
       headers: {
@@ -143,8 +152,14 @@ router.post('/tts', async (req, res, next) => {
         Accept: 'audio/mpeg'
       },
       body: JSON.stringify({
-        text: parsed.data.text,
-        model_id: modelId
+        text: speechText,
+        model_id: modelId,
+        voice_settings: {
+          stability: 0.5,
+          similarity_boost: 0.8,
+          style: 0.15,
+          use_speaker_boost: true
+        }
       }),
       signal: AbortSignal.timeout(30000)
     });
