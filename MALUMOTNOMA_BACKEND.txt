@@ -1,0 +1,186 @@
+================================================================================
+NEWGEN SCHOOL Р Р†Р вЂљРІР‚Сњ BACKEND MAР Р†Р вЂљРІвЂћСћLUMOTNOMASI
+Node.js, Express, MongoDB, JWT, Socket.IO va ESP32 API
+================================================================================
+
+1. BACKEND VAZIFASI
+--------------------------------------------------------------------------------
+Backend maktab foydalanuvchilarini tasdiqlaydi, ESP32 qurilmalarini MongoDB da
+saqlaydi, sensor maР Р†Р вЂљРІвЂћСћlumotlarini qabul qiladi va muhim IoT ogohlantirishlarini
+maktab xodimlariga Socket.IO orqali jonli yuboradi.
+
+Frontend: React/Vite, http://localhost:5173
+Backend: Node.js/Express, odatda http://localhost:5000
+API prefiksi: /api/v1
+MaР Р†Р вЂљРІвЂћСћlumotlar bazasi: MongoDB Atlas yoki MongoDB serveri
+
+2. PAPKALAR VA FAYLLAR
+--------------------------------------------------------------------------------
+NewGenSchool BKEND/
+Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ .env                         Maxfiy MongoDB URI va JWT kaliti
+Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ .env.example                 .env uchun namuna
+Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ .gitignore                   .env va node_modules ni Git dan chiqaradi
+Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ .npmrc                      npm paketlarini offline rejimga majburlamaydi
+Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ package.json                 start/dev va admin yaratish buyruqlari
+Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ README.md                    Ishga tushirish va API qoР Р†Р вЂљР’Вllanmasi
+Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ MALUMOTNOMA_BACKEND.txt      Ushbu tushuntirish hujjati
+Р Р†РІР‚СњРІР‚СњР Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ src/
+    Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ server.js                Express, CORS, Socket.IO, xavfsizlik
+    Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ config/
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ db.js                MongoDB ulanishi
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРІР‚СњР Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ roles.js             Maktab xodimlari rollari
+    Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ middleware/
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ auth.js              JWT va rol huquqlarini tekshiradi
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ deviceAuth.js        ESP32 kalitini tekshiradi
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРІР‚СњР Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ errors.js            Umumiy xato javoblari
+    Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ models/
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ User.js              Foydalanuvchi, rol, parol xeshi
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ Esp32Device.js       ESP32 qurilmasi va kalit xeshi
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРІР‚СњР Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ IotLog.js            Sensor oР Р†Р вЂљР’Вlchovlari va ogohlantirishlar
+    Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ routes/
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ authRoutes.js        Login va joriy profil API si
+    Р Р†РІР‚СњРІР‚С™   Р Р†РІР‚СњРІР‚СњР Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ iotRoutes.js         Qurilma qoР Р†Р вЂљР’Вshish, oР Р†Р вЂљР’Вchirish, sensor logi
+    Р Р†РІР‚СњРІР‚СњР Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ scripts/
+        Р Р†РІР‚СњРЎС™Р Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ createAdmin.js       Birinchi direktor adminni yaratadi
+        Р Р†РІР‚СњРІР‚СњР Р†РІР‚СњР вЂљР Р†РІР‚СњР вЂљ createUser.js        Maktab foydalanuvchisini yaratadi
+
+3. OР Р†Р вЂљР’ВRNATISH VA ISHGA TUSHIRISH
+--------------------------------------------------------------------------------
+Node.js 20 yoki yangiroq kerak. Backend papkasida terminal ochib:
+
+    npm.cmd run setup
+
+.env dagi MONGODB_URI va JWT_SECRET maydonlarini toР Р†Р вЂљР’Вldirgach, ishlab chiqish
+serverini quyidagicha yoqing:
+
+    npm.cmd run dev
+
+Server http://localhost:5000 da ishga tushadi. Holatini tekshirish manzili:
+
+    http://localhost:5000/api/v1/health
+
+Ishlab chiqarish serveri uchun:
+
+    npm.cmd start
+
+4. .ENV MAYDONLARI
+--------------------------------------------------------------------------------
+PORT                   Backend porti; standart qiymat 5000.
+MONGODB_URI             MongoDB Atlas ulanish manzili.
+JWT_SECRET              Kamida 32 belgili tasodifiy maxfiy kalit.
+FRONTEND_URLS           Ruxsat berilgan frontend manzillari; vergul bilan.
+GEMINI_API_KEY          Kelajakdagi AI ulanishi uchun; hozir ishlatilmaydi.
+BOOTSTRAP_ADMIN_*       Birinchi direktor hisobini yaratish uchun vaqtinchalik.
+NEW_USER_*              Keyingi foydalanuvchini yaratish uchun vaqtinchalik.
+
+JWT kalitini yaratish (PowerShell):
+
+    node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+
+.env ga haqiqiy maР Р†Р вЂљРІвЂћСћlumotlarni kiritgach, faylni hech kimga yubormang. U
+.gitignore roР Р†Р вЂљР’Вyxatida. MongoDB URI yoki JWT/API kalitini frontend kodiga yozmang.
+
+5. FOYDALANUVCHI VA ROLLAR
+--------------------------------------------------------------------------------
+RoР Р†Р вЂљР’Вyxatdan oР Р†Р вЂљР’Вtish hammaga ochiq emas. Dastlab .env dagi
+BOOTSTRAP_ADMIN_USERNAME, BOOTSTRAP_ADMIN_PASSWORD va BOOTSTRAP_ADMIN_NAME ni
+vaqtincha toР Р†Р вЂљР’Вldiring, keyin bir marta:
+
+    npm run seed:admin
+
+BoshlangР Р†Р вЂљР’Вich parol kamida 12 belgi boР Р†Р вЂљР’Вlsin. Admin yaratilgach, vaqtinchalik
+BOOTSTRAP_ADMIN_* qiymatlarini .env dan oР Р†Р вЂљР’Вchirib tashlang.
+
+Keyingi foydalanuvchilar uchun .env dagi NEW_USER_USERNAME, NEW_USER_PASSWORD,
+NEW_USER_NAME, NEW_USER_ROLE va kerak boР Р†Р вЂљР’Вlsa NEW_USER_CLASSROOM ni vaqtincha
+toР Р†Р вЂљР’Вldirib:
+
+    npm run create:user
+
+Role qiymatlari: student, parent, teacher, psychologist, zavuch, director.
+Ustozning classroom qiymati sinf kodi, masalan 9-A boР Р†Р вЂљР’Вlsin. Yaratilgach,
+NEW_USER_* qiymatlarini ham .env dan olib tashlang.
+
+Parollar bazada bcrypt xesh koР Р†Р вЂљР’Вrinishida saqlanadi. Login 8 soatlik JWT qaytaradi.
+JWT ni keyingi API chaqiruvlarida Authorization: Bearer <token> sarlavhasida
+yuboring.
+
+6. ESP32 QURILMA QOР Р†Р вЂљР’ВSHISH VA SENSOR YUBORISH
+--------------------------------------------------------------------------------
+Maktab xodimi JWT bilan POST /api/v1/iot/devices ga quyidagi JSON ni yuboradi:
+
+    { "deviceId": "ESP32-01", "name": "Koridor sensori",
+      "location": "2-qavat", "classroom": "9-A",
+      "noiseThresholdDb": 80 }
+
+Javob deviceKey ni faqat bir marta beradi. Uni ESP32 qurilmasiga sozlang va
+xavfsiz saqlang. Bazada kalitning xeshi turadi; kalitni qayta koР Р†Р вЂљР’Вrib boР Р†Р вЂљР’Вlmaydi.
+
+ESP32 POST /api/v1/iot/ingest manziliga x-device-key sarlavhasi va shu qurilmaga
+tegishli deviceId bilan sensor qiymatlarini yuboradi. Masalan:
+
+    { "deviceId": "ESP32-01", "noiseDb": 66, "co2Ppm": 720,
+      "temperatureC": 23.5, "waterLeak": false }
+
+Suv sizishi yoki shovqin chegaradan oshsa, token bilan ulangan maktab xodimlariga
+Socket.IO esp32:alert hodisasi joР Р†Р вЂљР’Вnatiladi. IoT loglari 90 kun saqlanadi.
+
+7. API MANZILLARI
+--------------------------------------------------------------------------------
+GET     /api/v1/health                 Server va MongoDB holati
+POST    /api/v1/auth/login             Login, parol; JWT qaytaradi
+GET     /api/v1/auth/me                Joriy foydalanuvchi (JWT)
+GET     /api/v1/iot/devices             Qurilmalar roР Р†Р вЂљР’Вyxati (xodim JWT)
+POST    /api/v1/iot/devices             ESP32 qoР Р†Р вЂљР’Вshish (xodim JWT)
+DELETE  /api/v1/iot/devices/:deviceId   ESP32 va loglarini oР Р†Р вЂљР’Вchirish
+POST    /api/v1/iot/ingest              ESP32 sensor maР Р†Р вЂљРІвЂћСћlumoti
+GET     /api/v1/iot/logs                Oxirgi 100 sensor yozuvi (xodim JWT)
+
+Xodim rollari: teacher, psychologist, zavuch, director. Ustoz faqat oР Р†Р вЂљР’Вz sinfi
+qurilmalari va sensor loglarini koР Р†Р вЂљР’Вradi. Umumiy IoT alertlari faqat xodimlar
+Socket.IO xonasiga yuboriladi.
+
+8. HOZIRGI CHEGARALAR
+--------------------------------------------------------------------------------
+Backendning AI, EduCoin, SOS/intizom API lari hali kiritilmagan. Frontenddagi
+ESP32 boshqaruv oynasi hozircha demo localStorage da ishlaydi; backend API va
+Socket.IO ga frontendni ulash alohida integratsiya bosqichidir. Backendni ishga
+tushirishning oР Р†Р вЂљР’Вzi frontend demosini avtomatik ravishda bazaga koР Р†Р вЂљР’Вchirmaydi.
+================================================================================
+
+9. 2026-12-03 YANGILANISHLARI
+--------------------------------------------------------------------------------
+- GET /api/v1/auth/users: hisoblar ro'yxati; faqat zavuch va direktor.
+- PATCH /api/v1/auth/users/:userId/password: tanlangan faol hisob parolini kamida 12 belgili yangi parolga almashtiradi; faqat zavuch va direktor.
+- PATCH /api/v1/auth/password: foydalanuvchi joriy parolini tasdiqlab o'z parolini yangilaydi.
+- Parollar bcryptjs cost 12 bilan hash qilinadi; API parol hashini qaytarmaydi.
+- Frontend ESP32 paneli JWT bilan /iot/devices API dan ro'yxat oladi, qurilma qo'shadi va o'chiradi. Qurilma kaliti faqat yaratishda bir marta qaytariladi.
+- Ustoz qo'shgan qurilma JWT dagi sinfga biriktiriladi.
+- MongoDB URI uchun .env da MONGODB_URI yoki MONGO_URI ishlaydi.
+- Windows muhitida npm run dev node src/server.js buyrug'ini bajaradi. node --watch ushbu muhitda EPERM bilan to'xtagani sababli dev buyrug'i soddalashtirildi.
+- Dastlabki Atlas SRV sinovi muvaffaqiyatli; backend hozir ishlayapti.
+================================================================================
+10. 2026-12-03 KIRISH, O'QUVCHI VA ESP32 YANGILANISHLARI
+- Backend boshlanishida node:dns/promises setServers(['1.1.1.1','8.8.8.8']) sozlanadi; Atlas mongodb+srv DNS SRV qidiruviga yordam beradi.
+- DELETE /api/v1/iot/devices/:deviceId faqat director roliga ochiq. Boshqa xodimlar 403 javob oladi.
+- GET va POST /api/v1/auth/students faqat school staff JWT bilan ishlaydi. O'quvchi profili MongoDB bazasida saqlanadi.
+- Yangi o'quvchi uchun username, to'liq ism, sinf va 12-200 belgili parol kerak. Takroriy login 409 xato qaytaradi; parol bcrypt xeshda saqlanadi.
+- PATCH /api/v1/auth/password faqat maktab xodimi roliga ruxsat beradi.
+- Xodim loginiga faqat bazadagi faol hisob, mos username va to'g'ri parol bilan kiriladi.
+- Atlas SRV DNS tekshiruvi muvaffaqiyatli bo'ldi; maxfiy server manzili ko'rsatilmagan.
+- Backend dependencies npm install bilan o'rnatildi; audit 0 zaiflik topdi. npm run dev MongoDB ga muvaffaqiyatli ulanadi.
+================================================================================
+
+11. BIRINCHI KIRISH BO'YICHA ESLATMA
+- Tekshiruv vaqtida MongoDB da faol account topilmadi. .env qiymatlari ko'rsatilmasdan mavjudligi tekshirildi.
+- BOOTSTRAP_ADMIN_USERNAME/PASSWORD/NAME maydonlari bor, ammo parol 12 belgidan qisqa bo'lgani uchun admin yaratilmagan.
+- .env ichida bootstrap parolini 12 yoki undan ko'p belgiga yangilang va backend papkasida npm run seed:admin bajaring.
+- Keyin xodim accountlarini create:user skripti orqali yarating; o'quvchilarni maktab xodimlari yangi O'quvchilar bazasi sahifasidan qo'shadi.
+================================================================================
+12. LOGIN SO'NGGI TEKSHIRUVI — 2026-12-03
+--------------------------------------------------------------------------------
+- Oldingi 11-bo'limdagi bootstrap sozlamasi bo'yicha holat eskirgan: bootstrap direktor hisobi yaratildi va joriy .env paroli bilan login tekshiruvdan o'tdi.
+- Haqiqiy bootstrap parolni dastlabki kirishda kamida 12 belgili shaxsiy parolga almashtirish talab qilinadi (mustChangePassword).
+- Joriy .env bootstrap ma'lumotlari login API ga yuborilganda 200/JWT; noto'g'ri parolda 401 qaytishi tekshirildi. Login qiymatlari terminalga chiqarilmadi.
+- Backend health holati tekshiruvda ok va MongoDB connected qaytardi.
+================================================================================
