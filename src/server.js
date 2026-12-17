@@ -31,8 +31,9 @@ if (process.env.JWT_SECRET.length < 32) {
   process.exit(1);
 }
 
-const origins = (process.env.FRONTEND_URLS || process.env.FRONTEND_URL || 'http://localhost:5173')
-  .split(',').map((origin) => origin.trim()).filter(Boolean);
+const defaultFrontendUrls = 'http://localhost:5173,https://new-gen-school.vercel.app';
+const origins = (process.env.FRONTEND_URLS || process.env.FRONTEND_URL || defaultFrontendUrls)
+  .split(',').map((origin) => origin.trim().replace(/\/+$/, '')).filter(Boolean);
 const corsOptions = {
   origin(origin, callback) {
     if (!origin || origins.includes(origin)) return callback(null, true);

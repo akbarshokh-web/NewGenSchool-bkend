@@ -29,7 +29,7 @@ Atlas’da database user yarating va deployment serveringizning IP manzilini Net
 node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
 ```
 
-Chiqqan qiymatni `JWT_SECRET` ga kiriting. `FRONTEND_URLS` bir nechta manzilni vergul bilan qabul qiladi, masalan `http://localhost:5173,https://maktab.example.uz`. `GEMINI_API_KEY` hozircha AI endpointiga ulanmagan, shu sabab ixtiyoriy.
+Chiqqan qiymatni `JWT_SECRET` ga kiriting. `FRONTEND_URLS` bir nechta manzilni vergul bilan qabul qiladi, masalan `http://localhost:5173,https://new-gen-school.vercel.app`. `GEMINI_API_KEY` hozircha AI endpointiga ulanmagan, shu sabab ixtiyoriy.
 
 `.env` maxfiy kalitlarni saqlaydi va `.gitignore` orqali Git’ga kirmaydi. Bu kalitlarni frontend `.env` fayliga yoki `VITE_` prefiksli o‘zgaruvchilarga joylamang.
 
@@ -42,7 +42,13 @@ npm.cmd run setup
 npm.cmd run dev
 ```
 
-Ishlab chiqarish serveri uchun `npm start`. Server ishga tushishi uchun MongoDB manzili va kamida 32 belgili JWT siri to‘ldirilishi kerak. `GET http://localhost:5000/api/v1/health` MongoDB holatini ko‘rsatadi.
+Ishlab chiqarish serveri uchun `npm start`. Server ishga tushishi uchun MongoDB manzili va kamida 32 belgili JWT siri to‘ldirilishi kerak. Lokal `GET http://localhost:5000/api/v1/health` (yoki production `https://new-gen-school-bkend.vercel.app/api/v1/health`) MongoDB holatini ko‘rsatadi.
+
+## Production (Vercel) manzillari
+
+- **Backend URL:** `https://new-gen-school-bkend.vercel.app/` (API bazasi: `https://new-gen-school-bkend.vercel.app/api/v1`)
+- **Frontend URL:** `https://new-gen-school.vercel.app/`
+- **CORS (`FRONTEND_URLS`):** `http://localhost:5173,https://new-gen-school.vercel.app`
 
 ## 4. Birinchi direktor va foydalanuvchilar
 

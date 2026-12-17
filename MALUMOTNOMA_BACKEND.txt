@@ -184,3 +184,14 @@ tushirishning oР Р†Р вЂљР’Вzi frontend demosini avtomatik ravish
 - Joriy .env bootstrap ma'lumotlari login API ga yuborilganda 200/JWT; noto'g'ri parolda 401 qaytishi tekshirildi. Login qiymatlari terminalga chiqarilmadi.
 - Backend health holati tekshiruvda ok va MongoDB connected qaytardi.
 ================================================================================
+
+13. PRODUCTION (VERCEL) MANZILLARI — 2026-12-17
+--------------------------------------------------------------------------------
+- Backend URL: https://new-gen-school-bkend.vercel.app/
+- Backend API bazaviy manzili: https://new-gen-school-bkend.vercel.app/api/v1
+- Health tekshiruvi: https://new-gen-school-bkend.vercel.app/api/v1/health
+- Frontend URL: https://new-gen-school.vercel.app/
+- CORS sozlamasi (src/server.js va .env/.env.example): FRONTEND_URLS standart
+  qiymatiga http://localhost:5173 va https://new-gen-school.vercel.app kiritilgan
+  hamda oxiridagi "/" belgisi avtomatik tozalanadi.
+================================================================================
