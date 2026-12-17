@@ -197,10 +197,15 @@ tushirishning oР Р†Р вЂљР’Вzi frontend demosini avtomatik ravish
 
 14. ELEVENLABS TTS INTEGRATSIYASI — 2026-12-17
 --------------------------------------------------------------------------------
-- POST /api/v1/ai/tts: JWT bilan tasdiqlangan foydalanuvchi uchun matnni ElevenLabs
-  API orqali audio/mpeg oqimiga o'giradi (src/routes/aiRoutes.js).
+- POST /api/v1/ai/tts (src/routes/aiRoutes.js): JWT bilan tasdiqlangan
+  foydalanuvchi uchun 1–5000 belgili matnni ElevenLabs API orqali audio/mpeg
+  oqimiga o'giradi (Cache-Control: no-store).
+- Validatsiya va xatolar: matn bo'sh yoki 5000 belgidan oshsa 400, kalit bo'lmasa
+  503, kalit ruxsati yetarli bo'lmasa (401/403) 502, limit tugasa (429) 429 qaytaradi.
 - Maxfiy ELEVENLABS_API_KEY faqat backend .env (va server/Vercel env) da saqlanadi;
   .env.example da esa faqat namunaviy qiymat ko'rsatiladi.
 - Ixtiyoriy muhit o'zgaruvchilari: ELEVENLABS_VOICE_ID (standart EXAVITQu4vr4xnSDxMaL)
   va ELEVENLABS_MODEL_ID (standart eleven_multilingual_v2).
+- Tekshiruv natijasi: text_to_speech ruxsati yoqilgandan keyin ElevenLabs TTS
+  so'rovi HTTP 200 (audio/mpeg) bilan muvaffaqiyatli tasdiqlandi.
 ================================================================================

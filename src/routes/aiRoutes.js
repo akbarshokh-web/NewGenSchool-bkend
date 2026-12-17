@@ -8,7 +8,7 @@ const questionSchema = z.object({ question: z.string().trim().min(2).max(4000) }
 const quizSchema = z.object({ topic: z.string().trim().min(2).max(1200), count: z.number().int().min(1).max(10).default(5) });
 const editorSchema = z.object({ text: z.string().trim().min(1).max(8000) });
 const ttsSchema = z.object({
-  text: z.string().trim().min(1).max(2500),
+  text: z.string().trim().min(1).max(5000),
   voiceId: z.string().trim().regex(/^[a-zA-Z0-9_-]{8,64}$/).optional()
 });
 
